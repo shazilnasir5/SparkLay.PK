@@ -58,12 +58,14 @@ export const BookingSection: React.FC = () => {
     const waUrl = buildWhatsAppUrl(formattedMsg);
     setSubmittedUrl(waUrl);
 
-    // Trigger anchor navigation in new tab cleanly without popup-blocking surprises
+    // Trigger anchor navigation cleanly across desktop and mobile browsers
     const anchor = document.createElement('a');
     anchor.href = waUrl;
     anchor.target = '_blank';
     anchor.rel = 'noopener noreferrer';
+    document.body.appendChild(anchor);
     anchor.click();
+    document.body.removeChild(anchor);
   };
 
   return (

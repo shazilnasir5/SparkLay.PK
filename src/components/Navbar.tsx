@@ -42,8 +42,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectService }) => {
       let current = 'home';
       for (const link of NAV_LINKS) {
         const el = document.getElementById(link.id);
-        if (el && el.offsetTop <= scrollPos) {
-          current = link.id;
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= scrollPos) {
+            current = link.id;
+          }
         }
       }
       setActiveSection(current);
@@ -61,7 +64,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onSelectService }) => {
       }
     };
     document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    };
   }, []);
 
   const handleOpenDropdown = () => {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BrandLogo } from './BrandLogo';
 
@@ -33,6 +33,13 @@ const CHECKLIST_ITEMS = [
 export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
+  const completedRef = useRef(false);
+
+  const finishOnce = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    onComplete();
+  }, [onComplete]);
 
   useEffect(() => {
     const prefersReduced =
@@ -41,11 +48,14 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
     if (prefersReduced) {
       setProgress(100);
-      const quickTimer = setTimeout(() => {
+      const quickExitTimer = setTimeout(() => {
         setExiting(true);
-        setTimeout(onComplete, 250);
-      }, 300);
-      return () => clearTimeout(quickTimer);
+      }, 250);
+      const quickDoneTimer = setTimeout(finishOnce, 500);
+      return () => {
+        clearTimeout(quickExitTimer);
+        clearTimeout(quickDoneTimer);
+      };
     }
 
     const totalMs = 2300;
@@ -55,6 +65,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
     let completeTimer: ReturnType<typeof setTimeout> | undefined;
 
     const tick = (now: number) => {
+      if (completedRef.current) return;
       if (start === null) {
         start = now;
       }
@@ -70,7 +81,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       } else {
         exitTimer = setTimeout(() => {
           setExiting(true);
-          completeTimer = setTimeout(onComplete, 600);
+          completeTimer = setTimeout(finishOnce, 600);
         }, 180);
       }
     };
@@ -81,11 +92,11 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       if (exitTimer) clearTimeout(exitTimer);
       if (completeTimer) clearTimeout(completeTimer);
     };
-  }, [onComplete]);
+  }, [finishOnce]);
 
   const handleSkip = () => {
     setExiting(true);
-    setTimeout(onComplete, 400);
+    setTimeout(finishOnce, 350);
   };
 
   const clampedProgress = Math.min(100, Math.max(0, progress));
