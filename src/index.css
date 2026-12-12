@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-top: #2e3c83;
+    --navy-bottom: #16205c;
+    --navy-deep: #0e1745;
+    --dark-ink: #06091e;
+    --cyan-accent: #6cc9f4;
+    --slate-body: #5c6b82;
+    --gold-star: #f5a623;
+    --bg-services: #f2f9fe;
+    --bg-pricing: #f7fbfe;
+    --bg-reviews: #edf2f7;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.font-serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.bg-navy-gradient {
+  background: linear-gradient(135deg, #2e3c83 0%, #16205c 100%);
+}
+
+.bg-navy-vertical {
+  background: linear-gradient(180deg, #2e3c83 0%, #16205c 100%);
+}
+
+/* Shine-sweep button hover effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-shine:hover::after {
+  left: 145%;
+}
+
+/* Continuous horizontal marquees */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow {
+    animation: none;
+  }
+  .btn-shine::after {
+    display: none;
+  }
+}

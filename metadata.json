@@ -1,0 +1,8 @@
+{
+  "name": "SparkLay.PK",
+  "description": "Premium at-home mobile car detailing, snow foam wash, paint correction, and interior care in Islamabad & Rawalpindi, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
